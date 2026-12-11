@@ -453,7 +453,7 @@
         <span class="badge badge-gray">v1.0</span>
       </div>
       <h1>Studio 企业数字员工审核优化：自动免审 + POPO IM 审核 + 场景示例必填</h1>
-      <p>降低平台超管审核工作量，支持非跨一级部门投放自动通过、移动端/PC 端 POPO IM 卡片直接审批，并前置校验场景示例必填，减少因信息缺失导致的反复驳回。</p>
+      <p>降低平台超管审核工作量：首次上架保留人工审核（支持 POPO IM 卡片审批），重新上架支持非跨一级部门自动免审，并前置校验场景示例必填，减少反复驳回。</p>
       <div class="meta-grid">
         <div class="meta-item"><span>需求模块</span><strong>Studio / 超管审核 / POPO IM</strong></div>
         <div class="meta-item"><span>涉及角色</span><strong>租户管理员、平台超管</strong></div>
@@ -471,9 +471,9 @@
         </thead>
         <tbody>
           <tr>
-            <td>所有企业数字员工上架均需超管人工审核，工作量大</td>
-            <td><strong>自动免审核：</strong>“可使用范围”内所有部门/成员归属同一个一级部门时自动审核通过</td>
-            <td>同部门内部自用型数字员工免人工介入，大幅减少审核单量</td>
+            <td>所有企业数字员工上架/重审均需超管人工审核，工作量大</td>
+            <td><strong>重新上架自动免审核：</strong>首次上架仍走人工审核（核对名称、描述等基础信息）；<strong>重新上架</strong>时若“可使用范围”内所有部门/成员归属同一个一级部门，则自动审核通过</td>
+            <td>首审守住基础信息质量，后续同部门内迭代/重新上架免人工介入，大幅减少重复审核单量</td>
           </tr>
           <tr>
             <td>仅支持 Studio 超管后台审核，离开电脑无法处理</td>
@@ -495,61 +495,76 @@
 
       <h3 id="sec-2-1">2.1 判定逻辑与边界</h3>
       <div class="callout success">
-        <strong>核心规则：</strong>判定企业数字员工 <code>可使用范围</code> 字段内包含的所有人员与部门，向上追溯至组织架构<strong>一级部门</strong>；若去重后<strong>仅归属同一个一级部门</strong>（即未跨一级部门投放），则系统自动审核通过，无需人工介入。
+        <strong>核心规则：</strong>
+        <br>1. <strong>首次上架：不免审核</strong>，无论“可使用范围”如何配置，均需进入超管人工审核（推送 POPO IM 审核卡片 + 超管后台），由超管核对名称、描述、标签、场景示例等基础信息。
+        <br>2. <strong>重新上架：命中条件自动免审核</strong>（包括已上架修改关键字段触发重审、下架后重新上架）。判定 <code>可使用范围</code> 字段内包含的所有人员与部门，向上追溯至组织架构<strong>一级部门</strong>；若去重后<strong>仅归属同一个一级部门</strong>（未跨一级部门投放），系统自动审核通过，无需人工介入。
       </div>
 
       <table>
         <thead>
-          <tr><th style="width:22%">可使用范围配置</th><th style="width:38%">一级部门归属解析规则</th><th style="width:18%">审核结果</th><th style="width:22%">备注</th></tr>
+          <tr><th style="width:16%">上架类型</th><th style="width:24%">可使用范围配置</th><th style="width:34%">一级部门归属解析规则</th><th style="width:14%">审核结果</th><th style="width:12%">备注</th></tr>
         </thead>
         <tbody>
           <tr>
+            <td><strong>首次上架</strong></td>
+            <td>任意范围（含仅自己、同部门、跨部门、全员）</td>
+            <td>不做免审豁免，必须人工核对名称、描述等基础信息</td>
+            <td><span class="badge badge-warn">进入人工审核</span></td>
+            <td>推 IM 卡片 + 进后台</td>
+          </tr>
+          <tr>
+            <td rowspan="5"><strong>重新上架</strong><br><span style="font-size:12px;color:#8c95a6">（含修改关键字段重审、下架重上）</span></td>
             <td><strong>仅自己</strong></td>
             <td>仅 1 名成员，天然归属单一一级部门</td>
             <td><span class="badge badge-success">自动免审核</span></td>
-            <td>直接生效/已上架</td>
+            <td>直接已上架</td>
           </tr>
           <tr>
             <td><strong>指定部门或成员</strong><br>（同属一个一级部门）</td>
             <td>将所选每个<strong>部门</strong>及每个<strong>成员</strong>均向上解析到其所属<strong>一级部门</strong>，取并集后数量 <code>= 1</code></td>
             <td><span class="badge badge-success">自动免审核</span></td>
-            <td>不要求与“所属部门”字段一致，只看范围内是否跨一级部门</td>
+            <td>不要求与“所属部门”一致</td>
           </tr>
           <tr>
             <td><strong>指定部门或成员</strong><br>（跨多个一级部门）</td>
             <td>所选部门与成员向上解析到一级部门后，并集数量 <code>≥ 2</code></td>
             <td><span class="badge badge-warn">进入人工审核</span></td>
-            <td>同步推送 POPO IM 审核卡片 + 超管后台待审核</td>
+            <td>推 IM 卡片 + 进后台</td>
           </tr>
           <tr>
             <td><strong>公司全员</strong></td>
             <td>覆盖全公司多个一级部门</td>
             <td><span class="badge badge-warn">进入人工审核</span></td>
-            <td>必走超管人工审核</td>
+            <td>必走人工审核</td>
           </tr>
           <tr>
-            <td><strong>组织架构异常</strong><br>（如成员/部门无一级部门归属）</td>
+            <td><strong>组织架构异常</strong><br>（无一级部门归属）</td>
             <td>无法确认是否同属一个一级部门</td>
             <td><span class="badge badge-warn">兜底人工审核</span></td>
-            <td>安全兜底，避免误放行</td>
+            <td>避免误放行</td>
           </tr>
         </tbody>
       </table>
 
       <h3 id="sec-2-2">2.2 触发时机与状态流转</h3>
       <div class="flow">
-        <div class="flow-node">租户提交上架 / 修改关键字段触发重审</div>
+        <div class="flow-node">租户提交上架</div>
         <span class="flow-arrow">→</span>
-        <div class="flow-node branch">校验可使用范围一级部门数量</div>
+        <div class="flow-node branch">是否首次上架？</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node warn">是：审核中 → 推 IM 卡片 + 进后台</div>
+        <span class="flow-arrow">/</span>
+        <div class="flow-node branch">否（重新上架）：校验一级部门数</div>
         <span class="flow-arrow">→</span>
         <div class="flow-node ok">= 1：自动通过 → 已上架</div>
         <span class="flow-arrow">/</span>
-        <div class="flow-node warn">≥ 2 或全员：审核中 → 推 IM 卡片 + 进超管后台</div>
+        <div class="flow-node warn">≥ 2 或全员：审核中 → 推 IM 卡片 + 进后台</div>
       </div>
       <ul>
-        <li><strong>适用范围：</strong>同时适用于企业数字员工<strong>首次上架审核</strong>与<strong>上架后关键字段变更重审</strong>。</li>
-        <li><strong>记录留痕：</strong>自动通过的记录在超管审核后台仍保留日志（审核结果：<code>已通过</code>，审核方式/审核人标识为 <code>系统自动审核（同部门免审）</code>），便于审计追溯。</li>
-        <li><strong>租户侧提示：</strong>命中免审时，租户提交上架后提示文案为 <code>已自动审核通过并上架</code>，状态直接置为 <code>已上架</code>，不进入“审核中”。</li>
+        <li><strong>首次上架定义：</strong>该企业数字员工从未通过过上架审核（含首次提交被拒绝后再次提交，仍视为首次上架，需人工审核直至首次通过）。</li>
+        <li><strong>重新上架定义：</strong>已通过过首次上架审核后，因下架重新上架、或修改关键字段触发的重新审核，均走免审核判定逻辑。</li>
+        <li><strong>记录留痕：</strong>自动通过的记录在超管审核后台仍保留日志（审核结果：<code>已通过</code>，审核方式/审核人标识为 <code>系统自动审核（重新上架同部门免审）</code>），便于审计追溯。</li>
+        <li><strong>租户侧提示：</strong>命中免审时，租户提交后提示文案为 <code>已自动审核通过并上架</code>，状态直接置为 <code>已上架</code>，不进入“审核中”。</li>
       </ul>
     </section>
 
@@ -559,7 +574,7 @@
 
       <h3 id="sec-3-1">3.1 推送与触发机制</h3>
       <ul>
-        <li><strong>触发条件：</strong>仅当企业数字员工<strong>未命中自动免审核</strong>（即需要人工审核）时，在状态变更为 <code>审核中</code> 的同时，系统通过 POPO 应用消息向平台超管发送<strong>企业数字员工审核卡片</strong>。</li>
+        <li><strong>触发条件：</strong>所有需要超管人工审核的申请（① <strong>所有首次上架</strong>；② <strong>重新上架中跨一级部门或公司全员</strong>），在状态变更为 <code>审核中</code> 的同时，系统通过 POPO 应用消息向平台超管发送<strong>企业数字员工审核卡片</strong>。</li>
         <li><strong>推送对象：</strong>平台配置的全部超管（同现有审核通知接收人配置）。</li>
         <li><strong>推送渠道：</strong>POPO 客户端 IM 对话内（PC 端与移动端均支持卡片展示及按钮交互）。</li>
       </ul>
@@ -590,7 +605,7 @@
             </div>
 
             <div class="popo-card-body">
-              <div class="popo-card-sub">租户提交了跨部门企业数字员工上架申请，请核对以下信息：</div>
+              <div class="popo-card-sub">租户提交了企业数字员工首次上架申请，请核对以下信息：</div>
 
               <div class="popo-kv-list">
                 <div class="popo-kv">
@@ -858,8 +873,8 @@
     <section class="card" id="sec-6">
       <h2><span class="num">6</span>核心验收清单</h2>
       <ul>
-        <li><strong>免审核：</strong>选择“仅自己”或“指定部门/成员均归属同一一级部门”提交上架/重审，直接自动通过为 <code>已上架</code>，不发 IM 卡片，后台留存自动审核日志。</li>
-        <li><strong>跨部门/全员人工审：</strong>选择跨 2 个及以上一级部门或“公司全员”，进入 <code>审核中</code>，超管收到 POPO IM 审核卡片，同时进入超管后台列表。</li>
+        <li><strong>首次上架人工审：</strong>无论可使用范围为仅自己、同部门还是跨部门/全员，首次上架（含首审被拒重提）均进入 <code>审核中</code>，推送 POPO IM 审核卡片并进入超管后台。</li>
+        <li><strong>重新上架免审核：</strong>已通过过首次审核的企业数字员工重新上架/关键字段变更重审时，若可使用范围归属同一一级部门（含仅自己），直接自动通过为 <code>已上架</code>，不发 IM 卡片，后台留存自动审核日志；若跨 2 个及以上一级部门或“公司全员”，仍进入人工审核并推 IM 卡片。</li>
         <li><strong>IM 卡片展示：</strong>完整展示租户、名称、描述、所属部门、场景分类、标签、开发者、场景示例、使用范围；场景示例与使用范围默认展示前 2 行，超出可展开/收起。</li>
         <li><strong>IM 卡片审批：</strong>点击通过直接上架；点击拒绝必须填写原因后提交；任一端处理后，所有超管 IM 卡片与超管后台状态实时同步。</li>
         <li><strong>场景示例必填：</strong>详情页展示选“场景示例”且内容为空时，点击保存阻断提交，弹出 <code>保存失败，请添加场景示例</code> 并自动滚动锚定高亮该区域；切换为“伙伴配置”时不校验；存量老数据编辑保存时触发校验。</li>
