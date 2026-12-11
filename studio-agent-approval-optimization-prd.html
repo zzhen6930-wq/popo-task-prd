@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Studio 企业数字员工审核优化 PRD（免审核 + POPO IM 审核 + 场景示例必填）</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e5e8ef;
+    --border-strong: #d4dae6;
+    --text: #1f2329;
+    --text-2: #5c6370;
+    --text-3: #8c95a6;
+    --primary: #3370ff;
+    --primary-hover: #245bdb;
+    --primary-weak: #eef4ff;
+    --success: #00a870;
+    --success-weak: #e8f8f2;
+    --danger: #e34d59;
+    --danger-weak: #fdecee;
+    --warn: #ed7b2f;
+    --warn-weak: #fff4eb;
+    --radius: 10px;
+    --shadow: 0 2px 12px rgba(31, 35, 41, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* Layout */
+  .layout {
+    display: flex;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .toc {
+    position: sticky;
+    top: 20px;
+    width: 224px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .toc-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-3);
+    letter-spacing: .5px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .toc a {
+    display: block;
+    color: var(--text-2);
+    text-decoration: none;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 2px;
+    transition: all .15s;
+  }
+  .toc a:hover { background: var(--primary-weak); color: var(--primary); }
+  .toc a.sub { padding-left: 18px; font-size: 12.5px; color: var(--text-3); }
+  .toc a.sub:hover { color: var(--primary); }
+
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+
+  /* Header Card */
+  .doc-header {
+    background: linear-gradient(135deg, #ffffff 0%, #f3f7ff 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+  }
+  .doc-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 500;
+  }
+  .badge-primary { background: var(--primary-weak); color: var(--primary); }
+  .badge-success { background: var(--success-weak); color: var(--success); }
+  .badge-warn { background: var(--warn-weak); color: var(--warn); }
+  .badge-danger { background: var(--danger-weak); color: var(--danger); }
+  .badge-gray { background: #eef0f4; color: var(--text-2); }
+
+  .doc-header h1 { margin: 0 0 8px; font-size: 22px; line-height: 1.35; }
+  .doc-header p { margin: 0; color: var(--text-2); font-size: 14px; }
+  .meta-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border);
+  }
+  .meta-item { font-size: 12.5px; }
+  .meta-item span { display: block; color: var(--text-3); font-size: 12px; }
+  .meta-item strong { color: var(--text); font-weight: 600; }
+
+  /* Section */
+  section.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    box-shadow: var(--shadow);
+  }
+  section.card h2 {
+    margin: 0 0 14px;
+    font-size: 17px;
+    display: flex; align-items: center; gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  section.card h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: 6px;
+    background: var(--primary-weak); color: var(--primary);
+    font-size: 13px; font-weight: 700;
+  }
+  section.card h3 { margin: 18px 0 8px; font-size: 14.5px; color: var(--text); }
+  section.card p { margin: 6px 0; color: var(--text-2); }
+  ul, ol { margin: 6px 0 10px; padding-left: 20px; color: var(--text-2); }
+  li { margin: 4px 0; }
+  code {
+    background: #f2f4f8; color: #2b3445;
+    padding: 1px 6px; border-radius: 4px; font-size: 12.5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* Callout */
+  .callout {
+    border-left: 3px solid var(--primary);
+    background: var(--primary-weak);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .callout.warn { border-left-color: var(--warn); background: var(--warn-weak); }
+  .callout.success { border-left-color: var(--success); background: var(--success-weak); }
+
+  /* Tables */
+  table {
+    width: 100%; border-collapse: collapse; margin: 10px 0 14px;
+    font-size: 13.5px;
+  }
+  th, td {
+    text-align: left; padding: 9px 12px;
+    border: 1px solid var(--border); vertical-align: top;
+  }
+  th { background: var(--surface-2); font-weight: 600; color: var(--text); }
+  td { color: var(--text-2); }
+
+  /* Flow Diagram */
+  .flow {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px; margin: 12px 0;
+  }
+  .flow-node {
+    background: #fff; border: 1px solid var(--border-strong);
+    border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 500;
+  }
+  .flow-node.branch { border-color: var(--primary); background: var(--primary-weak); color: var(--primary); }
+  .flow-node.ok { border-color: var(--success); background: var(--success-weak); color: var(--success); }
+  .flow-node.warn { border-color: var(--warn); background: var(--warn-weak); color: var(--warn); }
+  .flow-arrow { color: var(--text-3); font-weight: 700; }
+
+  /* Interactive Demo Shell */
+  .demo-wrap {
+    background: #f0f3f8;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 14px 0;
+  }
+  .demo-toolbar {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+  }
+  .demo-title { font-size: 13px; font-weight: 600; color: var(--text-2); }
+  .seg { display: inline-flex; background: #e3e8f0; padding: 3px; border-radius: 8px; gap: 2px; }
+  .seg button {
+    border: none; background: transparent; padding: 5px 10px;
+    border-radius: 6px; font-size: 12px; color: var(--text-2); cursor: pointer;
+    transition: all .15s;
+  }
+  .seg button.active { background: #fff; color: var(--primary); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+
+  /* POPO IM Card Prototype (aligned with Image 1 style) */
+  .im-stage {
+    display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap;
+  }
+  .popo-card {
+    width: 440px;
+    max-width: 100%;
+    background: #ffffff;
+    border: 1px solid #dfe5f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(24, 39, 75, 0.08);
+    flex-shrink: 0;
+  }
+  .popo-card-header {
+    background: #eaf1fd;
+    padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid #dce6fa;
+  }
+  .popo-card-header-left {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 15px; font-weight: 600; color: #1f2329;
+  }
+  .popo-card-icon {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 1.8px solid #3370ff; display: inline-flex;
+    align-items: center; justify-content: center;
+    font-size: 11px; color: #3370ff; font-weight: 700;
+  }
+  .popo-card-body { padding: 14px 16px 16px; }
+  .popo-card-sub {
+    font-size: 12.5px; color: #5c6370; margin-bottom: 12px;
+  }
+  .popo-kv-list { display: flex; flex-direction: column; gap: 8px; }
+  .popo-kv {
+    display: grid; grid-template-columns: 76px 1fr; gap: 8px;
+    font-size: 13px; line-height: 1.5; align-items: start;
+  }
+  .popo-k { color: #8c95a6; flex-shrink: 0; }
+  .popo-v { color: #1f2329; word-break: break-word; }
+  .popo-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .popo-tag {
+    display: inline-block; padding: 1px 7px; border-radius: 4px;
+    font-size: 12px; background: #f2f4f8; color: #374151;
+  }
+  .popo-tag.dept { background: #e8f1ff; color: #245bdb; }
+
+  /* Collapsible blocks inside IM card */
+  .popo-block {
+    background: #f6f8fb;
+    border: 1px solid #eaedf3;
+    border-radius: 8px;
+    padding: 9px 11px;
+    margin-top: 10px;
+  }
+  .popo-block-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 6px; font-size: 12.5px; font-weight: 600; color: #1f2329;
+  }
+  .popo-block-head .meta { font-weight: 400; color: #8c95a6; font-size: 12px; }
+  .clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .scene-list { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: #374151; }
+  .scene-item {
+    background: #fff; border: 1px solid #ebeff5; border-radius: 6px;
+    padding: 5px 8px;
+  }
+  .scene-item b { color: #1f2329; font-weight: 600; margin-right: 4px; }
+  .scene-item.hidden-row { display: none; }
+  .scene-list.expanded .scene-item.hidden-row { display: block; }
+
+  .scope-tags-wrap {
+    display: flex; flex-wrap: wrap; gap: 4px;
+    max-height: 48px; /* 2 rows */
+    overflow: hidden;
+    transition: max-height .2s;
+  }
+  .scope-tags-wrap.expanded { max-height: 420px; }
+  .scope-chip {
+    font-size: 11.5px; padding: 2px 6px; border-radius: 4px;
+    background: #fff; border: 1px solid #e5e8ef; color: #374151;
+    line-height: 1.4;
+  }
+  .scope-chip.dept { background: #eaf2ff; border-color: #cfe0ff; color: #245bdb; }
+
+  .expand-btn {
+    border: none; background: transparent; color: var(--primary);
+    font-size: 12px; padding: 4px 0 0; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 3px;
+  }
+  .expand-btn:hover { text-decoration: underline; }
+
+  /* Reject reason box */
+  .reject-box {
+    margin-top: 12px;
+    background: #fff8f8;
+    border: 1px solid #f7cfd4;
+    border-radius: 8px;
+    padding: 10px;
+    display: none;
+  }
+  .reject-box.show { display: block; }
+  .reject-box label { display: block; font-size: 12.5px; font-weight: 600; color: #1f2329; margin-bottom: 6px; }
+  .reject-box label .req { color: var(--danger); }
+  .reject-box textarea {
+    width: 100%; border: 1px solid #d9dfe8; border-radius: 6px;
+    padding: 7px 9px; font-size: 12.5px; resize: vertical; min-height: 62px;
+    font-family: inherit; outline: none;
+  }
+  .reject-box textarea:focus { border-color: var(--primary); }
+  .reject-err { color: var(--danger); font-size: 12px; margin-top: 4px; display: none; }
+  .reject-err.show { display: block; }
+
+  /* Card Actions */
+  .popo-actions {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    margin-top: 14px;
+  }
+  .btn {
+    height: 36px; border-radius: 8px; font-size: 13.5px; font-weight: 500;
+    cursor: pointer; border: 1px solid transparent; transition: all .15s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-default { background: #fff; color: var(--text); border-color: #d4dae6; }
+  .btn-default:hover { background: #f7f9fc; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-danger:hover { background: #cc3b47; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+  .popo-status-bar {
+    margin-top: 12px; padding: 9px 12px; border-radius: 8px;
+    font-size: 12.5px; display: none; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .popo-status-bar.show { display: flex; }
+  .popo-status-bar.approved { background: var(--success-weak); color: var(--success); }
+  .popo-status-bar.rejected { background: var(--danger-weak); color: var(--danger); }
+  .popo-status-bar.synced { background: #eef0f4; color: #4b5563; }
+
+  .popo-card-foot {
+    margin-top: 10px; padding-top: 8px; border-top: 1px dashed #e5e8ef;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: #8c95a6;
+  }
+  .popo-card-foot a { color: var(--primary); text-decoration: none; }
+  .popo-card-foot a:hover { text-decoration: underline; }
+
+  .im-notes {
+    flex: 1; min-width: 260px;
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .im-notes h4 { margin: 0 0 8px; font-size: 13.5px; }
+  .im-notes ul { margin: 0; padding-left: 18px; font-size: 12.5px; }
+
+  /* Scene Required Interactive Demo */
+  .studio-mock {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden;
+  }
+  .studio-mock-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 16px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+  }
+  .studio-mock-body {
+    padding: 16px; max-height: 360px; overflow-y: auto; scroll-behavior: smooth;
+  }
+  .mock-group {
+    border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 14px;
+  }
+  .mock-group-title { font-size: 13.5px; font-weight: 600; margin-bottom: 10px; }
+  .radio-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .radio-card {
+    border: 1px solid var(--border-strong); border-radius: 8px; padding: 10px 12px;
+    cursor: pointer; transition: all .15s;
+  }
+  .radio-card.active { border-color: var(--primary); background: #f4f8ff; }
+  .radio-card b { font-size: 13px; display: block; margin-bottom: 2px; }
+  .radio-card span { font-size: 12px; color: var(--text-3); }
+  .scene-anchor-box {
+    border: 1px solid var(--border); border-radius: 8px; padding: 12px;
+    transition: all .25s;
+  }
+  .scene-anchor-box.error-highlight {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px rgba(227, 77, 89, 0.16);
+    background: #fff9fa;
+  }
+  .scene-head {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+  }
+  .req-star { color: var(--danger); margin-right: 3px; font-weight: 700; }
+  .empty-placeholder {
+    border: 1px dashed #d4dae6; border-radius: 6px; padding: 16px;
+    text-align: center; color: var(--text-3); font-size: 12.5px;
+  }
+  .toast {
+    position: fixed; top: 22px; left: 50%; transform: translateX(-50%);
+    background: #1f2329; color: #fff; padding: 9px 16px; border-radius: 8px;
+    font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.2);
+    z-index: 999; display: none;
+  }
+  .toast.error { background: var(--danger); }
+  .toast.success { background: var(--success); }
+  .toast.show { display: block; }
+
+  @media (max-width: 960px) {
+    .layout { flex-direction: column; }
+    .toc { position: static; width: 100%; }
+    .meta-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="layout">
+  <aside class="toc">
+    <div class="toc-title">PRD 目录</div>
+    <a href="#sec-1">1. 背景与目标</a>
+    <a href="#sec-2">2. 自动免审核规则</a>
+    <a class="sub" href="#sec-2-1">2.1 判定逻辑与边界</a>
+    <a class="sub" href="#sec-2-2">2.2 触发时机与状态流转</a>
+    <a href="#sec-3">3. POPO IM 内审核</a>
+    <a class="sub" href="#sec-3-1">3.1 推送与触发机制</a>
+    <a class="sub" href="#sec-3-2">3.2 IM 审核卡片原型（可交互）</a>
+    <a class="sub" href="#sec-3-3">3.3 字段与折叠规范</a>
+    <a class="sub" href="#sec-3-4">3.4 审核操作与多端同步</a>
+    <a href="#sec-4">4. 场景示例改为必填</a>
+    <a class="sub" href="#sec-4-1">4.1 校验条件与交互</a>
+    <a class="sub" href="#sec-4-2">4.2 保存校验交互演示</a>
+    <a href="#sec-5">5. 异常与边界处理</a>
+    <a href="#sec-6">6. 验收清单</a>
+  </aside>
+
+  <main class="main">
+    <!-- Header -->
+    <header class="doc-header">
+      <div class="doc-badges">
+        <span class="badge badge-primary">产品需求文档（PRD）</span>
+        <span class="badge badge-success">Studio 企业数字员工</span>
+        <span class="badge badge-gray">v1.0</span>
+      </div>
+      <h1>Studio 企业数字员工审核优化：自动免审 + POPO IM 审核 + 场景示例必填</h1>
+      <p>降低平台超管审核工作量，支持非跨一级部门投放自动通过、移动端/PC 端 POPO IM 卡片直接审批，并前置校验场景示例必填，减少因信息缺失导致的反复驳回。</p>
+      <div class="meta-grid">
+        <div class="meta-item"><span>需求模块</span><strong>Studio / 超管审核 / POPO IM</strong></div>
+        <div class="meta-item"><span>涉及角色</span><strong>租户管理员、平台超管</strong></div>
+        <div class="meta-item"><span>核心目标</span><strong>提效减负 + 减少来回驳回</strong></div>
+        <div class="meta-item"><span>文档状态</span><strong>待评审</strong></div>
+      </div>
+    </header>
+
+    <!-- 1. 背景与目标 -->
+    <section class="card" id="sec-1">
+      <h2><span class="num">1</span>背景与目标</h2>
+      <table>
+        <thead>
+          <tr><th style="width:22%">当前痛点</th><th style="width:36%">本次方案</th><th style="width:42%">预期效果</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>所有企业数字员工上架均需超管人工审核，工作量大</td>
+            <td><strong>自动免审核：</strong>“可使用范围”内所有部门/成员归属同一个一级部门时自动审核通过</td>
+            <td>同部门内部自用型数字员工免人工介入，大幅减少审核单量</td>
+          </tr>
+          <tr>
+            <td>仅支持 Studio 超管后台审核，离开电脑无法处理</td>
+            <td><strong>POPO IM 内审核：</strong>需人工审核时，向超管发送 POPO 互动卡片，支持直接通过或填原因拒绝</td>
+            <td>超管随时随地在 IM 内完成审批，缩短租户等待时长</td>
+          </tr>
+          <tr>
+            <td>租户提交审核时“场景示例”常为空，需人工提醒补填后重提</td>
+            <td><strong>场景示例改为必填：</strong>选择“场景示例”展示方式时，保存即校验，为空则提示并自动锚定</td>
+            <td>配置阶段即阻断空值，消除因缺少场景示例造成的驳回返工</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 2. 自动免审核规则 -->
+    <section class="card" id="sec-2">
+      <h2><span class="num">2</span>自动免审核规则（自动审核通过）</h2>
+
+      <h3 id="sec-2-1">2.1 判定逻辑与边界</h3>
+      <div class="callout success">
+        <strong>核心规则：</strong>判定企业数字员工 <code>可使用范围</code> 字段内包含的所有人员与部门，向上追溯至组织架构<strong>一级部门</strong>；若去重后<strong>仅归属同一个一级部门</strong>（即未跨一级部门投放），则系统自动审核通过，无需人工介入。
+      </div>
+
+      <table>
+        <thead>
+          <tr><th style="width:22%">可使用范围配置</th><th style="width:38%">一级部门归属解析规则</th><th style="width:18%">审核结果</th><th style="width:22%">备注</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>仅自己</strong></td>
+            <td>仅 1 名成员，天然归属单一一级部门</td>
+            <td><span class="badge badge-success">自动免审核</span></td>
+            <td>直接生效/已上架</td>
+          </tr>
+          <tr>
+            <td><strong>指定部门或成员</strong><br>（同属一个一级部门）</td>
+            <td>将所选每个<strong>部门</strong>及每个<strong>成员</strong>均向上解析到其所属<strong>一级部门</strong>，取并集后数量 <code>= 1</code></td>
+            <td><span class="badge badge-success">自动免审核</span></td>
+            <td>不要求与“所属部门”字段一致，只看范围内是否跨一级部门</td>
+          </tr>
+          <tr>
+            <td><strong>指定部门或成员</strong><br>（跨多个一级部门）</td>
+            <td>所选部门与成员向上解析到一级部门后，并集数量 <code>≥ 2</code></td>
+            <td><span class="badge badge-warn">进入人工审核</span></td>
+            <td>同步推送 POPO IM 审核卡片 + 超管后台待审核</td>
+          </tr>
+          <tr>
+            <td><strong>公司全员</strong></td>
+            <td>覆盖全公司多个一级部门</td>
+            <td><span class="badge badge-warn">进入人工审核</span></td>
+            <td>必走超管人工审核</td>
+          </tr>
+          <tr>
+            <td><strong>组织架构异常</strong><br>（如成员/部门无一级部门归属）</td>
+            <td>无法确认是否同属一个一级部门</td>
+            <td><span class="badge badge-warn">兜底人工审核</span></td>
+            <td>安全兜底，避免误放行</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="sec-2-2">2.2 触发时机与状态流转</h3>
+      <div class="flow">
+        <div class="flow-node">租户提交上架 / 修改关键字段触发重审</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node branch">校验可使用范围一级部门数量</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node ok">= 1：自动通过 → 已上架</div>
+        <span class="flow-arrow">/</span>
+        <div class="flow-node warn">≥ 2 或全员：审核中 → 推 IM 卡片 + 进超管后台</div>
+      </div>
+      <ul>
+        <li><strong>适用范围：</strong>同时适用于企业数字员工<strong>首次上架审核</strong>与<strong>上架后关键字段变更重审</strong>。</li>
+        <li><strong>记录留痕：</strong>自动通过的记录在超管审核后台仍保留日志（审核结果：<code>已通过</code>，审核方式/审核人标识为 <code>系统自动审核（同部门免审）</code>），便于审计追溯。</li>
+        <li><strong>租户侧提示：</strong>命中免审时，租户提交上架后提示文案为 <code>已自动审核通过并上架</code>，状态直接置为 <code>已上架</code>，不进入“审核中”。</li>
+      </ul>
+    </section>
+
+    <!-- 3. POPO IM 内审核 -->
+    <section class="card" id="sec-3">
+      <h2><span class="num">3</span>支持 POPO IM 内审核</h2>
+
+      <h3 id="sec-3-1">3.1 推送与触发机制</h3>
+      <ul>
+        <li><strong>触发条件：</strong>仅当企业数字员工<strong>未命中自动免审核</strong>（即需要人工审核）时，在状态变更为 <code>审核中</code> 的同时，系统通过 POPO 应用消息向平台超管发送<strong>企业数字员工审核卡片</strong>。</li>
+        <li><strong>推送对象：</strong>平台配置的全部超管（同现有审核通知接收人配置）。</li>
+        <li><strong>推送渠道：</strong>POPO 客户端 IM 对话内（PC 端与移动端均支持卡片展示及按钮交互）。</li>
+      </ul>
+
+      <h3 id="sec-3-2">3.2 IM 审核卡片原型（可交互演示）</h3>
+      <p>卡片视觉风格复用现有 POPO 客户端互动卡片（浅蓝顶栏 + 白色正文 + 灰底分组块 + 底部双操作按钮），支持在下方直接体验<strong>折叠展开、审核通过、填原因拒绝、多端同步置灰</strong>等状态。</p>
+
+      <div class="demo-wrap">
+        <div class="demo-toolbar">
+          <div class="demo-title">POPO 客户端 IM 对话 · 企业数字员工审核卡片预览</div>
+          <div class="seg" id="cardStateSwitch">
+            <button class="active" onclick="setCardState('pending')">待审核</button>
+            <button onclick="setCardState('approved')">已通过</button>
+            <button onclick="setCardState('rejected')">已拒绝</button>
+            <button onclick="setCardState('synced')">其他超管/后台已处理</button>
+          </div>
+        </div>
+
+        <div class="im-stage">
+          <!-- POPO Card -->
+          <div class="popo-card" id="popoCard">
+            <div class="popo-card-header">
+              <div class="popo-card-header-left">
+                <span class="popo-card-icon">审</span>
+                <span>企业数字员工上架审核</span>
+              </div>
+              <span class="badge badge-warn" id="cardHeaderBadge">待审核</span>
+            </div>
+
+            <div class="popo-card-body">
+              <div class="popo-card-sub">租户提交了跨部门企业数字员工上架申请，请核对以下信息：</div>
+
+              <div class="popo-kv-list">
+                <div class="popo-kv">
+                  <span class="popo-k">租户</span>
+                  <span class="popo-v"><strong>费控</strong></span>
+                </div>
+                <div class="popo-kv">
+                  <span class="popo-k">名称</span>
+                  <span class="popo-v"><strong>DAF智能助手</strong></span>
+                </div>
+                <div class="popo-kv">
+                  <span class="popo-k">描述</span>
+                  <span class="popo-v">您好，我是DAF智能助手，可以帮您一站式实现数据探查、数据分析、报表搭建，助力您更快完成数据决策。</span>
+                </div>
+                <div class="popo-kv">
+                  <span class="popo-k">所属部门</span>
+                  <span class="popo-v"><span class="popo-tag dept">效率工程部</span></span>
+                </div>
+                <div class="popo-kv">
+                  <span class="popo-k">场景分类</span>
+                  <span class="popo-v"><span class="popo-tag">数据智能</span></span>
+                </div>
+                <div class="popo-kv">
+                  <span class="popo-k">标签</span>
+                  <span class="popo-v">
+                    <div class="popo-tags">
+                      <span class="popo-tag">数据分析</span>
+                      <span class="popo-tag">数据报表搭建</span>
+                    </div>
+                  </span>
+                </div>
+                <div class="popo-kv">
+                  <span class="popo-k">开发者</span>
+                  <span class="popo-v">chenziyu@corp.netease.com</span>
+                </div>
+              </div>
+
+              <!-- Collapsible: 场景示例 -->
+              <div class="popo-block">
+                <div class="popo-block-head">
+                  <span>场景示例</span>
+                  <span class="meta">共 4 组</span>
+                </div>
+                <div class="scene-list" id="sceneList">
+                  <div class="scene-item"><b>数据集探查：</b>了解一下数据集的结构和分布情况 / 查一下数据集的最近数据时间</div>
+                  <div class="scene-item"><b>数据分析：</b>查询数据集核心指标和不同维度的分布（需指定数据集、指标和维度）</div>
+                  <div class="scene-item hidden-row"><b>简报制作：</b>基于数据集制作分析简报，形成结构化分析结论（需指定数据集和分析模板）</div>
+                  <div class="scene-item hidden-row"><b>报告搭建：</b>帮我搭建一份DAF在线报告（需指定数据集和报告模板）</div>
+                </div>
+                <button class="expand-btn" id="sceneExpandBtn" onclick="toggleScene()">展开全部（剩余 2 组）▾</button>
+              </div>
+
+              <!-- Collapsible: 使用范围 -->
+              <div class="popo-block">
+                <div class="popo-block-head">
+                  <span>使用范围（指定部门或成员）</span>
+                  <span class="meta">18个部门 · 126名成员</span>
+                </div>
+                <div class="scope-tags-wrap" id="scopeWrap">
+                  <span class="scope-chip dept">部门·游戏财务-广州</span>
+                  <span class="scope-chip dept">部门·严选财务</span>
+                  <span class="scope-chip dept">部门·税务</span>
+                  <span class="scope-chip dept">部门·海外资金</span>
+                  <span class="scope-chip dept">部门·Reporting Team</span>
+                  <span class="scope-chip dept">部门·资金</span>
+                  <span class="scope-chip dept">部门·数据技术部</span>
+                  <span class="scope-chip dept">部门·平台开发组</span>
+                  <span class="scope-chip dept">部门·智能搭建组</span>
+                  <span class="scope-chip dept">部门·财经数据开发组</span>
+                  <span class="scope-chip">成员·关晓媚</span>
+                  <span class="scope-chip">成员·曹静静</span>
+                  <span class="scope-chip">成员·郑嘉利</span>
+                  <span class="scope-chip">成员·钟一贤</span>
+                  <span class="scope-chip">成员·马晨晨</span>
+                  <span class="scope-chip">成员·程丹丹</span>
+                  <span class="scope-chip">成员·陈桂清</span>
+                  <span class="scope-chip">成员·程晓敏</span>
+                  <span class="scope-chip">成员·陈丽萱</span>
+                  <span class="scope-chip">成员·陈劝年</span>
+                </div>
+                <button class="expand-btn" id="scopeExpandBtn" onclick="toggleScope()">展开全部 ▾</button>
+              </div>
+
+              <!-- Reject input box -->
+              <div class="reject-box" id="rejectBox">
+                <label><span class="req">*</span> 拒绝原因（将通知租户）</label>
+                <textarea id="rejectReasonInput" placeholder="请输入拒绝原因，例如：描述不够清晰，请补充适用范围说明"></textarea>
+                <div class="reject-err" id="rejectErr">请填写拒绝原因后再提交</div>
+                <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+                  <button class="btn btn-default" style="height:30px;padding:0 12px;font-size:12.5px;" onclick="cancelReject()">取消</button>
+                  <button class="btn btn-danger" style="height:30px;padding:0 12px;font-size:12.5px;" onclick="submitReject()">确认拒绝</button>
+                </div>
+              </div>
+
+              <!-- Action buttons -->
+              <div class="popo-actions" id="cardActions">
+                <button class="btn btn-primary" onclick="approveCard()">审核通过</button>
+                <button class="btn btn-default" onclick="openReject()">拒绝</button>
+              </div>
+
+              <!-- Result Status Bar -->
+              <div class="popo-status-bar" id="cardStatusBar"></div>
+
+              <div class="popo-card-foot">
+                <span>申请类型：首次上架 · 2026-12-11 14:20</span>
+                <a href="javascript:void(0)" onclick="showToast('跳转 Studio 超管审核后台详情页')">去后台查看详情 →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interaction Notes -->
+          <div class="im-notes">
+            <h4>卡片交互说明</h4>
+            <ul>
+              <li><strong>默认折叠 2 行：</strong><code>场景示例</code> 与 <code>使用范围</code> 默认均只展示前 2 行高度，超出部分自动折叠，点击“展开全部 / 收起”即可在卡片内查看全量。</li>
+              <li><strong>审核通过：</strong>点击“审核通过”后立即提交审批；成功则按钮置灰/隐藏，状态栏显示 <code>已通过 · 操作人：张震</code>，企业数字员工立即变更为 <code>已上架</code>。</li>
+              <li><strong>拒绝（必填原因）：</strong>点击“拒绝”展开原因输入框（必填，空值不可提交）；确认后状态变更为 <code>审核未通过</code>，原因同步回传给租户查看。</li>
+              <li><strong>多超管/后台同步：</strong>任意超管在 IM 或 Studio 后台完成处理后，所有超管收到的该条卡片自动刷新为最终态，禁用操作按钮并展示处理人及时间。</li>
+              <li><strong>兜底入口：</strong>底部保留“去后台查看详情”链接，便于需要查看完整模型/Prompt/技能配置时跳转。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3 id="sec-3-3">3.3 卡片字段与折叠规范</h3>
+      <table>
+        <thead>
+          <tr><th style="width:16%">字段</th><th style="width:24%">数据来源</th><th style="width:60%">展示与折叠规则</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>租户</td><td>所属租户名称</td><td>单行加粗展示，如 <code>费控</code></td></tr>
+          <tr><td>名称</td><td>企业数字员工名称</td><td>单行加粗展示，如 <code>DAF智能助手</code></td></tr>
+          <tr><td>描述</td><td>企业数字员工描述</td><td>正文展示，保留完整句意</td></tr>
+          <tr><td>所属部门</td><td>部门标签</td><td>蓝色浅底标签样式展示</td></tr>
+          <tr><td>场景分类</td><td>分类标签</td><td>灰底标签展示，多个横向换行排列</td></tr>
+          <tr><td>标签</td><td>展示标签</td><td>灰底标签展示，多个横向换行排列；未填时显示 <code>-</code></td></tr>
+          <tr><td>开发者</td><td>开发者邮箱/姓名</td><td>原样展示，如 <code>chenziyu@corp.netease.com</code></td></tr>
+          <tr><td>场景示例</td><td>业务信息 / 场景示例</td><td>列表形式展示（场景标题 + 示例 Query），<strong>默认展示前 2 行，超出折叠</strong>，支持点击“展开全部 / 收起”查看全部</td></tr>
+          <tr><td>使用范围</td><td>可使用范围配置</td><td>头部标注范围类型（<code>指定部门或成员</code> / <code>公司全员</code>）及数量汇总；明细标签<strong>默认展示前 2 行，超出折叠</strong>，支持点击“展开全部 / 收起”查看全部；若为“公司全员”则直接展示 <code>公司全员</code>，不折叠</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="sec-3-4">3.4 审核操作与多端状态同步</h3>
+      <ul>
+        <li><strong>通过逻辑：</strong>调用统一审批接口，状态由 <code>审核中</code> → <code>已上架</code>；按现有机制通知租户审核通过。</li>
+        <li><strong>拒绝逻辑：</strong>点击“拒绝”后弹出/展开原因输入区（<strong>必填</strong>，去除首尾空格后长度 1~500 字）；提交后状态由 <code>审核中</code> → <code>审核未通过</code>，保存拒绝原因并通知租户。</li>
+        <li><strong>并发与幂等：</strong>若多名超管同时点击或后台已先处理，后端按先到先得加锁处理；后操作者返回提示 <code>该申请已由 XXX 处理</code>，同时将其卡片刷新为已处理状态。</li>
+        <li><strong>多端同步：</strong>无论是 IM 卡片还是 Studio 超管后台完成审批，均实时回写更新所有已下发的 POPO 卡片（顶部标签变更为 <code>已通过</code> / <code>已拒绝</code>，底部隐藏操作按钮，展示处理人、时间及拒绝原因）。</li>
+      </ul>
+    </section>
+
+    <!-- 4. 场景示例改为必填 -->
+    <section class="card" id="sec-4">
+      <h2><span class="num">4</span>场景示例改为必填</h2>
+
+      <h3 id="sec-4-1">4.1 校验条件与交互规则</h3>
+      <table>
+        <thead>
+          <tr><th style="width:22%">规则项</th><th style="width:78%">具体要求</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>必填条件</strong></td>
+            <td>当“伙伴展示配置 → 详情页展示”选择 <code>场景示例</code> 时，下方的 <code>场景示例</code> 字段为<strong>必填</strong>（至少添加 1 条有效场景示例）。<br>若切换选择为 <code>伙伴配置</code>，则不校验场景示例必填。</td>
+          </tr>
+          <tr>
+            <td><strong>必填标识</strong></td>
+            <td>选中“场景示例”时，字段标题前展示红色必填星号：<code><span style="color:#e34d59">*</span> 场景示例</code>。</td>
+          </tr>
+          <tr>
+            <td><strong>校验时机</strong></td>
+            <td>在 Agent 配置页点击 <strong>保存</strong> 时触发校验（不拖延到上架阶段才报错）。</td>
+          </tr>
+          <tr>
+            <td><strong>空值提示与锚定</strong></td>
+            <td>校验不通过时：<br>1. 弹出错误提示文案：<code>保存失败，请添加场景示例</code>；<br>2. 页面<strong>自动平滑滚动并锚定</strong>到“场景示例”区域位置；<br>3. 场景示例区域外框高亮红边（持续至用户添加或 3 秒后淡出），明确引导用户点击右侧 <code>+ 添加场景示例</code> 按钮。</td>
+          </tr>
+          <tr>
+            <td><strong>存量数据兼容</strong></td>
+            <td>已创建的存量企业数字员工不受影响、不强制下架；仅在租户后续<strong>编辑并点击保存</strong>时，若详情页展示为“场景示例”且当前为空，则按上述规则拦截并提示补填。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="sec-4-2">4.2 保存校验与自动锚定交互演示</h3>
+      <div class="demo-wrap">
+        <div class="demo-toolbar">
+          <div class="demo-title">Studio Agent 配置页 · 保存校验演示（先点右上角“保存”体验空值锚定）</div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-default" style="height:30px;padding:0 12px;font-size:12.5px;" onclick="resetMockScene()">清空场景示例</button>
+            <button class="btn btn-primary" style="height:30px;padding:0 14px;font-size:12.5px;" onclick="saveMockAgent()">保存</button>
+          </div>
+        </div>
+
+        <div class="studio-mock">
+          <div class="studio-mock-body" id="studioScrollArea">
+            <div class="mock-group">
+              <div class="mock-group-title">模型 &amp; 计费规则配置</div>
+              <div style="color:#8c95a6;font-size:12.5px;">模型：MiniMax M3 · 个人计费：使用提问人额度 · 回复模式：合并回复</div>
+            </div>
+            <div class="mock-group">
+              <div class="mock-group-title">系统提示词</div>
+              <div style="color:#8c95a6;font-size:12.5px;min-height:68px;background:#fafbfd;border:1px solid #eceff4;border-radius:6px;padding:8px;">请输入自定义提示词...</div>
+            </div>
+            <div class="mock-group">
+              <div class="mock-group-title">伙伴展示配置</div>
+              <div style="font-size:12.5px;color:#5c6370;margin-bottom:6px;">详情页展示</div>
+              <div class="radio-cards">
+                <div class="radio-card active" id="modeScene" onclick="selectDisplayMode('scene')">
+                  <b>● 场景示例</b>
+                  <span>展示场景示例，帮助用户了解伙伴能做什么</span>
+                </div>
+                <div class="radio-card" id="modeConfig" onclick="selectDisplayMode('config')">
+                  <b>○ 伙伴配置</b>
+                  <span>展示伙伴配置信息，支持授权成员查看和维护</span>
+                </div>
+              </div>
+
+              <div class="scene-anchor-box" id="sceneAnchorBox">
+                <div class="scene-head">
+                  <div style="font-size:13px;font-weight:600;">
+                    <span class="req-star" id="sceneReqStar">*</span>场景示例
+                  </div>
+                  <button class="btn btn-primary" style="height:28px;padding:0 10px;font-size:12px;" onclick="addMockScene()">+ 添加场景示例</button>
+                </div>
+                <div id="mockSceneContent">
+                  <div class="empty-placeholder">暂无，添加场景示例</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 异常与边界处理 -->
+    <section class="card" id="sec-5">
+      <h2><span class="num">5</span>异常与边界处理</h2>
+      <table>
+        <thead>
+          <tr><th style="width:26%">边界场景</th><th style="width:74%">处理逻辑</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>租户撤销上架 / 删除 Agent</td>
+            <td>对应审核单状态置为 <code>已撤销</code>，已推送的 POPO IM 审核卡片自动刷新为置灰态，文案提示 <code>申请已撤销</code>，不可再操作。</td>
+          </tr>
+          <tr>
+            <td>POPO IM 卡片推送失败</td>
+            <td>不影响审核单进入 Studio 超管后台，系统记录推送失败日志并重试 3 次；超管仍可在后台正常审核。</td>
+          </tr>
+          <tr>
+            <td>超管角色变更</td>
+            <td>若某超管在收到卡片后被移除超管权限，点击卡片按钮时后端鉴权拦截，提示 <code>无审核权限</code>。</td>
+          </tr>
+          <tr>
+            <td>上架前修改可使用范围</td>
+            <td>仅以<strong>提交上架/触发重审瞬间</strong>的“可使用范围”快照做一级部门归属校验；审核中不可修改范围。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 6. 验收清单 -->
+    <section class="card" id="sec-6">
+      <h2><span class="num">6</span>核心验收清单</h2>
+      <ul>
+        <li><strong>免审核：</strong>选择“仅自己”或“指定部门/成员均归属同一一级部门”提交上架/重审，直接自动通过为 <code>已上架</code>，不发 IM 卡片，后台留存自动审核日志。</li>
+        <li><strong>跨部门/全员人工审：</strong>选择跨 2 个及以上一级部门或“公司全员”，进入 <code>审核中</code>，超管收到 POPO IM 审核卡片，同时进入超管后台列表。</li>
+        <li><strong>IM 卡片展示：</strong>完整展示租户、名称、描述、所属部门、场景分类、标签、开发者、场景示例、使用范围；场景示例与使用范围默认展示前 2 行，超出可展开/收起。</li>
+        <li><strong>IM 卡片审批：</strong>点击通过直接上架；点击拒绝必须填写原因后提交；任一端处理后，所有超管 IM 卡片与超管后台状态实时同步。</li>
+        <li><strong>场景示例必填：</strong>详情页展示选“场景示例”且内容为空时，点击保存阻断提交，弹出 <code>保存失败，请添加场景示例</code> 并自动滚动锚定高亮该区域；切换为“伙伴配置”时不校验；存量老数据编辑保存时触发校验。</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<script>
+  let sceneExpanded = false;
+  let scopeExpanded = false;
+  let mockDisplayMode = 'scene';
+  let mockScenes = [];
+
+  function showToast(msg, type = '') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (type ? ' ' + type : '');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => { t.className = 'toast'; }, 2400);
+  }
+
+  function toggleScene() {
+    sceneExpanded = !sceneExpanded;
+    const list = document.getElementById('sceneList');
+    const btn = document.getElementById('sceneExpandBtn');
+    list.classList.toggle('expanded', sceneExpanded);
+    btn.textContent = sceneExpanded ? '收起 ▴' : '展开全部（剩余 2 组）▾';
+  }
+
+  function toggleScope() {
+    scopeExpanded = !scopeExpanded;
+    const wrap = document.getElementById('scopeWrap');
+    const btn = document.getElementById('scopeExpandBtn');
+    wrap.classList.toggle('expanded', scopeExpanded);
+    btn.textContent = scopeExpanded ? '收起 ▴' : '展开全部 ▾';
+  }
+
+  function openReject() {
+    document.getElementById('rejectBox').classList.add('show');
+    document.getElementById('rejectReasonInput').focus();
+  }
+
+  function cancelReject() {
+    document.getElementById('rejectBox').classList.remove('show');
+    document.getElementById('rejectErr').classList.remove('show');
+  }
+
+  function approveCard() {
+    setCardState('approved');
+    showToast('审核已通过，企业数字员工已上架', 'success');
+  }
+
+  function submitReject() {
+    const val = document.getElementById('rejectReasonInput').value.trim();
+    const err = document.getElementById('rejectErr');
+    if (!val) {
+      err.classList.add('show');
+      return;
+    }
+    err.classList.remove('show');
+    setCardState('rejected', val);
+    showToast('已拒绝，原因已通知租户');
+  }
+
+  function setCardState(state, customReason) {
+    const btns = document.querySelectorAll('#cardStateSwitch button');
+    const map = { pending: 0, approved: 1, rejected: 2, synced: 3 };
+    btns.forEach((b, i) => b.classList.toggle('active', i === map[state]));
+
+    const badge = document.getElementById('cardHeaderBadge');
+    const actions = document.getElementById('cardActions');
+    const rejectBox = document.getElementById('rejectBox');
+    const statusBar = document.getElementById('cardStatusBar');
+
+    rejectBox.classList.remove('show');
+    document.getElementById('rejectErr').classList.remove('show');
+
+    if (state === 'pending') {
+      badge.className = 'badge badge-warn';
+      badge.textContent = '待审核';
+      actions.style.display = 'grid';
+      statusBar.className = 'popo-status-bar';
+      statusBar.innerHTML = '';
+    } else if (state === 'approved') {
+      badge.className = 'badge badge-success';
+      badge.textContent = '已通过';
+      actions.style.display = 'none';
+      statusBar.className = 'popo-status-bar show approved';
+      statusBar.innerHTML = '<span>✓ 已审核通过（已上架）</span><span>处理人：张震 · 刚刚</span>';
+    } else if (state === 'rejected') {
+      const reason = customReason || '描述与场景示例不够完整，请补充后再提交';
+      badge.className = 'badge badge-danger';
+      badge.textContent = '已拒绝';
+      actions.style.display = 'none';
+      statusBar.className = 'popo-status-bar show rejected';
+      statusBar.innerHTML = '<span>✕ 已拒绝：' + reason.replace(/</g, '&lt;') + '</span><span>张震</span>';
+    } else if (state === 'synced') {
+      badge.className = 'badge badge-gray';
+      badge.textContent = '已处理';
+      actions.style.display = 'none';
+      statusBar.className = 'popo-status-bar show synced';
+      statusBar.innerHTML = '<span>已由其他超管在后台审核通过</span><span>处理人：李明 · 14:23</span>';
+    }
+  }
+
+  /* Section 4 Demo */
+  function selectDisplayMode(mode) {
+    mockDisplayMode = mode;
+    document.getElementById('modeScene').classList.toggle('active', mode === 'scene');
+    document.getElementById('modeConfig').classList.toggle('active', mode === 'config');
+    document.getElementById('modeScene').querySelector('b').textContent = (mode === 'scene' ? '● ' : '○ ') + '场景示例';
+    document.getElementById('modeConfig').querySelector('b').textContent = (mode === 'config' ? '● ' : '○ ') + '伙伴配置';
+    document.getElementById('sceneReqStar').style.display = mode === 'scene' ? 'inline' : 'none';
+    document.getElementById('sceneAnchorBox').classList.remove('error-highlight');
+  }
+
+  function addMockScene() {
+    mockScenes.push({
+      title: '数据集探查',
+      query: '了解一下数据集的结构和分布情况'
+    });
+    renderMockScenes();
+    document.getElementById('sceneAnchorBox').classList.remove('error-highlight');
+  }
+
+  function resetMockScene() {
+    mockScenes = [];
+    renderMockScenes();
+    document.getElementById('studioScrollArea').scrollTop = 0;
+  }
+
+  function renderMockScenes() {
+    const box = document.getElementById('mockSceneContent');
+    if (!mockScenes.length) {
+      box.innerHTML = '<div class="empty-placeholder">暂无，添加场景示例</div>';
+      return;
+    }
+    box.innerHTML = mockScenes.map((s, idx) =>
+      '<div class="scene-item" style="margin-bottom:6px;"><b>' + (idx + 1) + '. ' + s.title + '：</b>' + s.query + '</div>'
+    ).join('');
+  }
+
+  function saveMockAgent() {
+    if (mockDisplayMode === 'scene' && mockScenes.length === 0) {
+      const anchor = document.getElementById('sceneAnchorBox');
+      anchor.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      anchor.classList.add('error-highlight');
+      showToast('保存失败，请添加场景示例', 'error');
+      return;
+    }
+    showToast('保存成功', 'success');
+  }
+</script>
+</body>
+</html>
